@@ -1,0 +1,17 @@
+{
+    "name": "kelompok15/sistem-informasi-obat-apotek",
+    "description": "Sistem Informasi Obat di Apotek - PHP Native + MongoDB (Tugas Akhir Pemrograman Web & UAS Basis Data 2)",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-mongodb": "*",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "mongodb/mongodb": "1.20.0"
+    },
+    "config": {
+        "policy": {
+            "advisories": { "block": false }
+        }
+    }
+}
