@@ -16,3 +16,17 @@ Pengujian lokal di Windows (PHP 8.3, MongoDB lokal, server `php -S localhost:808
 
 - Repository GitHub sempat kosong karena push yang menimpa riwayat; dipulihkan dari commit sebelum penghapusan sehingga seluruh file aplikasi dan riwayat commit ketiga anggota kembali utuh di branch `main`.
 - `database/seed.php` ditambahkan ke repository agar setup database bisa dijalankan lewat PHP CLI tanpa Mongosh.
+
+
+## 28 Desember 2026 — Baihaqi
+
+- Halaman Batch & Stok Gudang tampil dengan daftar batch awal dan status kedaluwarsa.
+- Tambah batch baru berhasil tersimpan dan muncul di daftar (batch AMX-2403).
+- Edit batch AMX-2403 mengalami error dan perubahan tidak tersimpan.
+- Hapus batch AMX-2403 berhasil, hilang dari daftar aktif.
+- Validasi stok minus (-54) pada form batch ditolak (`Value must be greater than or equal to 1`).
+- Halaman Supplier menampilkan 3 supplier awal.
+- Tambah supplier baru (PT Ihsan Izzudin) berhasil dan muncul di daftar.
+- Ubah supplier mengalami error saat disimpan.
+- Hapus supplier berhasil (soft delete), hilang dari daftar utama, dan muncul kembali saat "Tampilkan yang terhapus" dibuka beserta tombol Pulihkan.
+- Validasi nama supplier kosong ditolak browser (`Please fill out this field.`).
