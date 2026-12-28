@@ -1,0 +1,16 @@
+/* UI baru: sidebar teal apotek, kartu statistik, tabel rapi. Tidak meniru mockup proposal. */
+:root{--teal:#0f766e;--teal-dark:#115e59;--teal-light:#ccfbf1;--bg:#f3f7f6}
+body{background:var(--bg);font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+.sidebar{background:linear-gradient(180deg,var(--teal-dark),var(--teal));min-height:100vh;color:#fff}
+.sidebar .brand{font-weight:700;font-size:1.15rem}
+.sidebar a.nav-link{color:#d7f3ef;border-radius:.5rem;margin:.15rem .5rem}
+.sidebar a.nav-link:hover,.sidebar a.nav-link.active{background:rgba(255,255,255,.16);color:#fff}
+.stat-card{border:0;border-radius:1rem;box-shadow:0 .25rem .75rem rgba(15,118,110,.10)}
+.stat-card .angka{font-size:1.6rem;font-weight:700;color:var(--teal-dark)}
+.card{border-radius:1rem}
+.table thead th{background:var(--teal-light);color:var(--teal-dark);white-space:nowrap}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-dark);color:#fff}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--teal-dark),#14b8a6)}
+.login-card{max-width:420px;width:92%;border-radius:1.25rem}
+.empty-state{padding:2.5rem 1rem;text-align:center;color:#6b7280}
+@media(max-width:767.98px){.sidebar{min-height:auto}}

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: sistem-informasi-obat-apotek
+    runtime: docker
+    plan: free
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SESSION_NAME
+        value: apotek_session
+      - key: MONGODB_DATABASE
+        value: apotek
+      - key: MONGODB_URI
+        sync: false
