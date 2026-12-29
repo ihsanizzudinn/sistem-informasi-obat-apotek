@@ -11,6 +11,10 @@ Pengujian lokal di Windows (PHP 8.3, MongoDB lokal, server `php -S localhost:808
 - Login sebagai pemilik berhasil dan dashboard menampilkan total obat 8, supplier 3, obat di bawah stok minimum 2, batch kedaluwarsa dalam 30 hari 3.
 - Kasir: batch Betadine BTD-2309 yang sudah kedaluwarsa tampil nonaktif dan tidak bisa dipilih.
 - Tes penjualan Paracetamol 500 mg batch PCM-2401 sebanyak 2 item: total Rp 16.000, riwayat penjualan tercatat, stok batch berkurang 120 menjadi 118 dan stok total Paracetamol 138 menjadi 136.
+## 27 desember 2026 -- fatih
+- menjalankan website di port yang sama tentu saja masih di lokal
+- menguji tab tambah obat dan menguji beberapa fitur seperti tambah item dan juga hapus item 
+- menguji katalog obat, yaitu laman yang menampilkan obat yang tersedia di stash saat ini. dan aman yay.....
 
 ## 28 Desember 2026 — Ihsan
 
@@ -30,6 +34,11 @@ Pengujian lokal di Windows (PHP 8.3, MongoDB lokal, server `php -S localhost:808
 - Ubah supplier mengalami error saat disimpan.
 - Hapus supplier berhasil (soft delete), hilang dari daftar utama, dan muncul kembali saat "Tampilkan yang terhapus" dibuka beserta tombol Pulihkan.
 - Validasi nama supplier kosong ditolak browser (`Please fill out this field.`).
+## 28 desember 2026 -- fatih
+
+- masuk website dari lokal seperti biasa
+- menguji laman baru (1) yaitu kasir dan aman, bisa masuk dan ada time stamp serta barang yang suah dibeli di kasir akan mengurangi jumlah barang di katalog
+- menguji laman baru (2) yaitu riwayat pembelian. yaitu : yaa riwayat penjualan/pembelian yang berasal dari laman kasir. dan aman yayyy....
 
 ## 29 Desember 2026 — Ihsan
 
