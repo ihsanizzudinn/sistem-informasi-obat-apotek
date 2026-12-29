@@ -41,3 +41,11 @@ Pengujian lokal di Windows (PHP 8.3, MongoDB lokal, server `php -S localhost:808
 - Edit batch ORL-2405 (Oralit Sachet) berhasil disimpan, jumlah masuk berubah dari 25 menjadi 26 dan stok tabel ikut berubah, dengan pesan "Batch ORL-2405 diperbarui."
 - Edit supplier PT Anugrah Argon Medica berhasil disimpan dengan pesan "Supplier PT Anugrah Argon Medica diperbarui."
 - Kesimpulan: fitur edit batch dan supplier berfungsi normal di clone lengkap; error edit yang ditemukan Baihaqi pada 28 Desember kemungkinan berasal dari konfigurasi lokal, bukan kode aplikasi.
+
+## 29 Desember 2026 — Baihaqi
+
+- Menjalankan server lokal di `localhost:8000` dan login sebagai `pemilik`.
+- Menu Info Obat (`?q=ibuprofen`): gagal mengambil data dari openFDA dengan pesan `Gagal menghubungi openFDA (timeout/jaringan): SSL certificate problem: unable to get local issuer certificate Coba lagi beberapa saat.` (disertai warning `Deprecated: Function curl_close() is deprecated since 8.5...` di atas halaman)[cite: 23].
+- Menu Info Obat (`?q=xyzabs`): tidak sempat menguji hasil kosong karena muncul error yang sama (`SSL certificate problem: unable to get local issuer certificate`) saat menghubungi openFDA[cite: 24].
+- Endpoint `/api/health.php`: [isi hasil respon di browser, misalnya mengembalikan respon ok / tuliskan persis apa yang tampil].
+
