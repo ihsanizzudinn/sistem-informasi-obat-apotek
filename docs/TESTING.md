@@ -30,3 +30,14 @@ Pengujian lokal di Windows (PHP 8.3, MongoDB lokal, server `php -S localhost:808
 - Ubah supplier mengalami error saat disimpan.
 - Hapus supplier berhasil (soft delete), hilang dari daftar utama, dan muncul kembali saat "Tampilkan yang terhapus" dibuka beserta tombol Pulihkan.
 - Validasi nama supplier kosong ditolak browser (`Please fill out this field.`).
+
+## 29 Desember 2026 — Ihsan
+
+- Login sebagai pemilik berhasil setelah MongoDB lokal dan file .env dipastikan benar; percobaan pertama sempat gagal dengan pesan "Tidak dapat terhubung ke database. Pastikan MongoDB berjalan dan .env benar."
+- Halaman Laporan tampil dengan filter periode, tombol Cetak / Ekspor PDF, dan kartu ringkasan omzet, item terjual, estimasi laba kotor, nilai stok gudang, obat kedaluwarsa, dan stok kritis.
+- Bagian laporan penjualan per hari, obat terlaris, stok menipis/kritis, dan batch kedaluwarsa/hampir kedaluwarsa tampil sesuai data.
+- Halaman Notifikasi tampil dengan keterangan jumlah notifikasi belum dibaca dan peringatan dini otomatis.
+- Filter "Hanya yang belum dibaca" berfungsi; tombol "Tandai Semua Dibaca" berhasil dengan pesan "Semua notifikasi ditandai sudah dibaca."
+- Edit batch ORL-2405 (Oralit Sachet) berhasil disimpan, jumlah masuk berubah dari 25 menjadi 26 dan stok tabel ikut berubah, dengan pesan "Batch ORL-2405 diperbarui."
+- Edit supplier PT Anugrah Argon Medica berhasil disimpan dengan pesan "Supplier PT Anugrah Argon Medica diperbarui."
+- Kesimpulan: fitur edit batch dan supplier berfungsi normal di clone lengkap; error edit yang ditemukan Baihaqi pada 28 Desember kemungkinan berasal dari konfigurasi lokal, bukan kode aplikasi.
