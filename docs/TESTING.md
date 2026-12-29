@@ -44,8 +44,9 @@ Pengujian lokal di Windows (PHP 8.3, MongoDB lokal, server `php -S localhost:808
 
 ## 29 Desember 2026 — Baihaqi
 
-- Menjalankan server lokal di `localhost:8000` dan login sebagai `pemilik`.
-- Menu Info Obat (`?q=ibuprofen`): gagal mengambil data dari openFDA dengan pesan `Gagal menghubungi openFDA (timeout/jaringan): SSL certificate problem: unable to get local issuer certificate Coba lagi beberapa saat.` (disertai warning `Deprecated: Function curl_close() is deprecated since 8.5...` di atas halaman)[cite: 23].
-- Menu Info Obat (`?q=xyzabs`): tidak sempat menguji hasil kosong karena muncul error yang sama (`SSL certificate problem: unable to get local issuer certificate`) saat menghubungi openFDA[cite: 24].
-- Endpoint `/api/health.php`: [isi hasil respon di browser, misalnya mengembalikan respon ok / tuliskan persis apa yang tampil].
+- Menjalankan aplikasi secara lokal di `localhost:8000` dan masuk menggunakan akun `pemilik`.
+- Pengujian menu Info Obat dengan kata kunci `ibuprofen` belum berhasil menampilkan data openFDA karena muncul pesan `Gagal menghubungi openFDA (timeout/jaringan): SSL certificate problem: unable to get local issuer certificate Coba lagi beberapa saat.` serta peringatan `Deprecated: Function curl_close() is deprecated since 8.5...` pada bagian atas halaman.
+- Pengujian menu Info Obat dengan kata kunci acak `xyzabs` juga belum dapat memastikan tampilan pesan hasil kosong karena proses permintaan terhenti pada kendala sertifikat SSL yang sama (`unable to get local issuer certificate`).
+- Pengujian endpoint `http://localhost:8000/api/health.php` melalui browser: [tuliskan hasil yang muncul, misalnya mengembalikan respons `ok` atau rincian tampilannya].
+
 
