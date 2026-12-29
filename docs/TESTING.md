@@ -45,8 +45,8 @@ Pengujian lokal di Windows (PHP 8.3, MongoDB lokal, server `php -S localhost:808
 ## 29 Desember 2026 — Baihaqi
 
 - Menjalankan aplikasi secara lokal di `localhost:8000` dan masuk menggunakan akun `pemilik`.
-- Pengujian menu Info Obat dengan kata kunci `ibuprofen` belum berhasil menampilkan data openFDA karena muncul pesan `Gagal menghubungi openFDA (timeout/jaringan): SSL certificate problem: unable to get local issuer certificate Coba lagi beberapa saat.` serta peringatan `Deprecated: Function curl_close() is deprecated since 8.5...` pada bagian atas halaman.
-- Pengujian menu Info Obat dengan kata kunci acak `xyzabs` juga belum dapat memastikan tampilan pesan hasil kosong karena proses permintaan terhenti pada kendala sertifikat SSL yang sama (`unable to get local issuer certificate`).
-- Pengujian endpoint `http://localhost:8000/api/health.php` melalui browser: [tuliskan hasil yang muncul, misalnya mengembalikan respons `ok` atau rincian tampilannya].
+- Pengujian menu Info Obat dengan kata kunci `ibuprofen` berhasil menampilkan hasil dari openFDA (`5 hasil ditemukan` beserta informasi produsen, kegunaan, dan peringatan), dengan catatan masih muncul peringatan `Deprecated: Function curl_close() is deprecated since 8.5...` di bagian atas halaman.
+- Pengujian menu Info Obat dengan kata acak `zxyabc` menampilkan pesan hasil kosong (`Tidak ada hasil untuk kata kunci tersebut di openFDA.`) tanpa halaman error.
+- Pengujian endpoint `http://localhost:8000/api/health.php` melalui browser berhasil dan mengembalikan respons JSON `{"status":"ok","database":"apotek","waktu":"2026-12-29T15:09:07+00:00"}`.
 
 
