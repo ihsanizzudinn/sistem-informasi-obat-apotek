@@ -49,4 +49,7 @@ Pengujian lokal di Windows (PHP 8.3, MongoDB lokal, server `php -S localhost:808
 - Pengujian menu Info Obat dengan kata acak `zxyabc` menampilkan pesan hasil kosong (`Tidak ada hasil untuk kata kunci tersebut di openFDA.`) tanpa halaman error.
 - Pengujian endpoint `http://localhost:8000/api/health.php` melalui browser berhasil dan mengembalikan respons JSON `{"status":"ok","database":"apotek","waktu":"2026-12-29T15:09:07+00:00"}`.
 
+## 29 desember 2026 -- fatih
+- menjalankan website secara lokal di localhost:8080 dan masuk menggunakan user 'pemilik'
+- menguji reponsifitas website dan mengajukan perbaikan ui untuk phone view di menu navbar nya pake drop menu aja biar lebih rapi
 
