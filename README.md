@@ -170,8 +170,3 @@ branch/fitur, commit per fitur dengan pesan jelas, lalu push):
 
 Setiap anggota: `git config user.name` dan `user.email` memakai akun GitHub masing-masing
 sebelum commit, agar kontribusi terbaca di riwayat repo.
-
-## Pengumpulan
-
-Kumpulkan di NUUN sebelum **31 Desember 2026 pukul 22.55**: link repository GitHub
-(public) dan link aplikasi online hasil deploy.
