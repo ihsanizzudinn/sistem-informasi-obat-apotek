@@ -11,8 +11,11 @@ require_once $root . '/vendor/autoload.php';
 require_once $root . '/app/config/database.php';
 require_once $root . '/app/helpers/helpers.php';
 require_once $root . '/app/helpers/auth.php';
+require_once $root . '/app/helpers/error_log.php';
 require_once $root . '/app/repositories/Repositories.php';
 require_once $root . '/app/services/Services.php';
+
+pasangPencatatError();
 
 if (session_status() === PHP_SESSION_NONE) {
     session_name(env('SESSION_NAME', 'apotek_session'));

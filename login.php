@@ -16,8 +16,10 @@ if (requestMethod() === 'POST') {
                 $_SESSION['user'] = ['id' => (string)$user['_id'], 'username' => $user['username'], 'role' => $user['role']];
                 redirect('dashboard.php');
             }
+            catatError('login', 'Login gagal untuk username: ' . $username, 'warning');
             $error = 'Username atau password salah.';
         } catch (Throwable $ex) {
+            catatError('login', $ex->getMessage());
             $error = 'Tidak dapat terhubung ke database. Pastikan MongoDB berjalan dan .env benar.';
         }
     }
