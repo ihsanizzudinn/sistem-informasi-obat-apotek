@@ -6,3 +6,5 @@ RewriteRule ^(app|database|vendor)/ - [F,L]
 <FilesMatch "^\.env">
     Require all denied
 </FilesMatch>
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
