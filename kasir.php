@@ -35,8 +35,6 @@ layoutHeader('Kasir / Transaksi Penjualan', 'kasir');
 <div class="card"><?php emptyState('Tidak ada batch dengan stok tersedia. Catat barang masuk dulu di menu Batch & Stok Gudang.'); ?></div>
 <?php else: ?>
 <div class="card p-3">
-  <p class="text-muted small">Pilih obat per batch (tanggal kedaluwarsa ditampilkan; batch kedaluwarsa diblokir server),
-     isi jumlah, subtotal & total dihitung otomatis. Stok batch berkurang saat transaksi disimpan.</p>
   <form method="post" id="form-kasir">
     <?= csrfField() ?>
     <div class="table-responsive"><table class="table align-middle" id="tabel-item">
