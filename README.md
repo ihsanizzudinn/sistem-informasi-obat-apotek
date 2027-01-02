@@ -32,8 +32,8 @@ Prodi Teknik Informatika, kelas TI4/A3.
 - **Riwayat penjualan** dengan filter rentang tanggal.
 - **CRUD obat, batch (barang masuk), supplier** + soft delete + restore;
   stok total dihitung aggregation dari batch.
-- **Notifikasi** stok minimum & kedaluwarsa ≤ 30 hari: filter belum dibaca,
-  tandai dibaca, tombol pemeriksaan manual.
+- **Notifikasi** stok minimum & kedaluwarsa ≤ 30 hari, diperiksa otomatis
+  tiap Dashboard/Notifikasi dibuka: filter belum dibaca, tandai dibaca.
 - **Laporan** (khusus Pemilik): stok & nilai stok, barang masuk per supplier,
   penjualan & omzet per periode, obat terlaris.
 - **External API publik openFDA** via cURL dari PHP (menu Info Obat), dengan

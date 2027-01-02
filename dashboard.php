@@ -4,6 +4,8 @@ require_once __DIR__ . '/views/partials/layout.php';
 $user = requireLogin();
 $error = null; $ringkasan = null; $terlaris = []; $notifikasi = [];
 try {
+    // Notifikasi stok minimum & kedaluwarsa diperiksa otomatis tiap dashboard dibuka.
+    NotifikasiService::periksa();
     $ringkasan = LaporanService::ringkasanDashboard();
     $terlaris = LaporanService::obatTerlaris(5);
     $notifikasi = array_slice(NotificationRepository::all(true), 0, 5);

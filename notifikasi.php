@@ -17,19 +17,20 @@ if (requestMethod() === 'POST') {
     }
     redirect('notifikasi.php' . (isset($_POST['belum']) ? '?belum=1' : ''));
 }
+// Pemeriksaan berjalan otomatis tiap halaman ini dibuka (kunci unik per hari
+// mencegah notifikasi dobel), jadi tidak perlu tombol manual.
+NotifikasiService::periksa();
 $hanyaBelum = isset($_GET['belum']);
 $rows = NotificationRepository::all($hanyaBelum);
 layoutHeader('Notifikasi & Peringatan Dini', 'notifikasi');
 ?>
 <div class="d-flex flex-wrap gap-2 mb-3">
-  <form method="post"><?= csrfField() ?><input type="hidden" name="aksi" value="periksa">
-    <button class="btn btn-teal" type="submit">Jalankan Pemeriksaan Manual</button></form>
   <form method="post"><?= csrfField() ?><input type="hidden" name="aksi" value="baca_semua">
     <button class="btn btn-outline-success" type="submit">Tandai Semua Dibaca</button></form>
   <a class="btn btn-outline-secondary" href="notifikasi.php<?= $hanyaBelum ? '' : '?belum=1' ?>">
     <?= $hanyaBelum ? 'Tampilkan semua' : 'Filter belum dibaca' ?></a>
 </div>
-<?php if (!$rows): ?><div class="card"><?php emptyState('Tidak ada notifikasi. Klik "Jalankan Pemeriksaan Manual" untuk memeriksa stok & kedaluwarsa.'); ?></div>
+<?php if (!$rows): ?><div class="card"><?php emptyState('Tidak ada notifikasi. Stok dan kedaluwarsa diperiksa otomatis tiap halaman ini dibuka.') ; ?></div>
 <?php else: ?>
 <div class="card p-2"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
 <thead><tr><th>Waktu</th><th>Tipe</th><th>Judul & Pesan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
