@@ -1,6 +1,11 @@
 <?php
 // Titik masuk bersama semua halaman: .env, autoload Composer, session, helper.
 $root = dirname(__DIR__);
+// Alamat seperti /dashboard.php/acak bukan halaman yang sah: tampilkan 404.
+if (!empty($_SERVER['PATH_INFO'])) {
+    require $root . '/404.php';
+    exit;
+}
 require_once $root . '/app/config/env.php';
 loadEnv($root . '/.env');
 if (!is_file($root . '/vendor/autoload.php')) {

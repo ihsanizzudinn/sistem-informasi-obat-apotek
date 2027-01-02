@@ -1,4 +1,6 @@
 Options -Indexes
+# /dashboard.php/acak harus 404, bukan dashboard
+AcceptPathInfo Off
 RewriteEngine On
 # Lindungi file & folder sensitif dari akses web langsung
 RewriteRule ^\.env - [F,L]
