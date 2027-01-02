@@ -29,9 +29,6 @@ layoutHeader('Notifikasi & Peringatan Dini', 'notifikasi');
   <a class="btn btn-outline-secondary" href="notifikasi.php<?= $hanyaBelum ? '' : '?belum=1' ?>">
     <?= $hanyaBelum ? 'Tampilkan semua' : 'Filter belum dibaca' ?></a>
 </div>
-<p class="text-muted small">Pemeriksaan manual adalah pengganti trigger <code>trg_peringatan_stok_minimum</code> dan
-stored procedure <code>cek_kadaluwarsa()</code> pada rancangan MariaDB: logikanya dijalankan service PHP dengan
-aggregation MongoDB, hasilnya disimpan ke collection <code>notifications</code>.</p>
 <?php if (!$rows): ?><div class="card"><?php emptyState('Tidak ada notifikasi. Klik "Jalankan Pemeriksaan Manual" untuk memeriksa stok & kedaluwarsa.'); ?></div>
 <?php else: ?>
 <div class="card p-2"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
