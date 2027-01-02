@@ -211,16 +211,29 @@ class OpenFdaService {
     public static function cariObat(string $keyword): array {
         $url = 'https://api.fda.gov/drug/label.json?limit=5&search=' .
                urlencode('openfda.brand_name:"' . $keyword . '" OR openfda.generic_name:"' . $keyword . '"');
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_HTTPHEADER => ['Accept: application/json'],
-        ]);
-        $body = curl_exec($ch);
-        $errno = curl_errno($ch); $error = curl_error($ch);
-        $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
-        if ($errno) return ['ok' => false, 'pesan' => 'Gagal menghubungi openFDA (timeout/jaringan): ' . $error, 'hasil' => []];
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 5,
+                CURLOPT_HTTPHEADER => ['Accept: application/json'],
+            ]);
+            $body = curl_exec($ch);
+            $errno = curl_errno($ch); $error = curl_error($ch);
+            $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+            if ($errno) return ['ok' => false, 'pesan' => 'Gagal menghubungi openFDA (timeout/jaringan): ' . $error, 'hasil' => []];
+        } else {
+            // Server tanpa extension cURL: pakai stream HTTP bawaan PHP.
+            $ctx = stream_context_create(['http' => [
+                'timeout' => 10, 'ignore_errors' => true,
+                'header' => "Accept: application/json\r\n",
+            ]]);
+            $body = @file_get_contents($url, false, $ctx);
+            $status = 0;
+            foreach ($http_response_header ?? [] as $h) {
+                if (preg_match('#^HTTP/\S+ (\d+)#', $h, $m)) $status = (int)$m[1];
+            }
+            if ($body === false) return ['ok' => false, 'pesan' => 'Gagal menghubungi openFDA (timeout/jaringan).', 'hasil' => []];
+        }
         if ($status === 404) return ['ok' => true, 'pesan' => 'Tidak ada hasil untuk kata kunci tersebut di openFDA.', 'hasil' => []];
         if ($status !== 200 || !$body) return ['ok' => false, 'pesan' => "openFDA mengembalikan status HTTP $status.", 'hasil' => []];
         $json = json_decode($body, true);
@@ -230,8 +243,8 @@ class OpenFdaService {
                 'brand_name' => $r['openfda']['brand_name'][0] ?? '-',
                 'generic_name' => $r['openfda']['generic_name'][0] ?? '-',
                 'manufacturer' => $r['openfda']['manufacturer_name'][0] ?? '-',
-                'purpose' => isset($r['purpose'][0]) ? mb_substr($r['purpose'][0], 0, 300) : '-',
-                'warnings' => isset($r['warnings'][0]) ? mb_substr($r['warnings'][0], 0, 300) : '-',
+                'purpose' => isset($r['purpose'][0]) ? (function_exists('mb_substr') ? mb_substr($r['purpose'][0], 0, 300) : substr($r['purpose'][0], 0, 300)) : '-',
+                'warnings' => isset($r['warnings'][0]) ? (function_exists('mb_substr') ? mb_substr($r['warnings'][0], 0, 300) : substr($r['warnings'][0], 0, 300)) : '-', 
             ];
         }
         return ['ok' => true, 'pesan' => count($hasil) . ' hasil ditemukan.', 'hasil' => $hasil];
