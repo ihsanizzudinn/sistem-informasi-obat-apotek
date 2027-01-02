@@ -16,7 +16,6 @@ function layoutHeader(string $judul, string $aktif = ''): void {
     if (isPemilik()) {
         $menus[] = ['laporan.php', 'Laporan', 'laporan'];
         $menus[] = ['pengguna.php', 'Manajemen Pengguna', 'pengguna'];
-        $menus[] = ['log-error.php', 'Log Error', 'log-error'];
     }
     ?>
 <!DOCTYPE html>
