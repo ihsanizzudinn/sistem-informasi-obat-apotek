@@ -4,6 +4,9 @@ Aplikasi web pengelolaan obat apotek untuk **Tugas Akhir Pemrograman Web** sekal
 **UAS Basis Data 2**, Universitas Darussalam Gontor, Fakultas Sains dan Teknologi,
 Prodi Teknik Informatika, kelas TI4/A3.
 
+- **Aplikasi online:** <https://apotek.kucingdewa.my.id>
+- **Repository:** <https://github.com/ihsanizzudinn/sistem-informasi-obat-apotek>
+
 **Kelompok 15:**
 | Nama | NIM |
 |---|---|
@@ -23,8 +26,9 @@ Prodi Teknik Informatika, kelas TI4/A3.
 - **Katalog & pencarian obat** dengan badge Stok Aman / Stok Minimum.
 - **Kasir**: baris item dinamis (DOM manipulation), pilihan batch + tanggal kedaluwarsa,
   subtotal/total otomatis, validasi stok, blokir batch kedaluwarsa, stok batch berkurang,
-  transaksi tersimpan dengan item ter-embed. Di MongoDB Atlas memakai multi-document
-  transaction; di MongoDB lokal standalone memakai fallback update bersyarat + kompensasi.
+  transaksi tersimpan dengan item ter-embed. Pada MongoDB replica set memakai
+  multi-document transaction; pada MongoDB standalone memakai fallback update
+  bersyarat + kompensasi.
 - **Riwayat penjualan** dengan filter rentang tanggal.
 - **CRUD obat, batch (barang masuk), supplier** + soft delete + restore;
   stok total dihitung aggregation dari batch.
@@ -42,8 +46,8 @@ Prodi Teknik Informatika, kelas TI4/A3.
 ## Stack
 
 - PHP native ≥ 8.1 (tanpa framework), Bootstrap 5 + CSS custom + JavaScript vanilla
-- MongoDB (lokal untuk development, Atlas untuk deploy) via library resmi
-  `mongodb/mongodb` 1.20.0 + ekstensi PHP `mongodb` (Composer)
+- MongoDB via library resmi `mongodb/mongodb` 1.20.0 + ekstensi PHP `mongodb`
+  (Composer); deploy online self-hosted memakai Apache + Cloudflare Tunnel
 
 ## Menjalankan di Lokal (Windows)
 
@@ -67,8 +71,14 @@ MONGODB_URI=mongodb://localhost:27017
 MONGODB_DATABASE=apotek
 ```
 
-Buat index, validasi, dan data awal (mongosh; di Compass bisa paste isi file-nya
-ke tab Mongosh satu per satu):
+Buat index, validasi, dan data awal. Cara paling sederhana lewat PHP CLI
+(tidak perlu `mongosh`):
+
+```bat
+php database\seed.php
+```
+
+Alternatif dengan `mongosh`:
 
 ```bat
 mongosh "mongodb://localhost:27017/apotek" database\mongodb\indexes.js
@@ -97,30 +107,27 @@ pastikan ekstensi `mongodb` aktif di `php.ini` XAMPP, lalu buka
 
 Ganti password demo lewat menu Manajemen Pengguna setelah deploy.
 
-## Deploy (Render + MongoDB Atlas)
+## Aplikasi Online & Deploy
 
-1. **MongoDB Atlas**: buat cluster gratis (M0) di <https://www.mongodb.com/atlas>,
-   buat Database User (username + password kuat), di Network Access tambahkan
-   `0.0.0.0/0` (IP Render tidak tetap; batasi user hanya ke database `apotek`).
-   Salin connection string `mongodb+srv://...`.
-2. **Seed ke Atlas** dari laptop:
-   ```bat
-   mongosh "mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/apotek" database\mongodb\indexes.js
-   mongosh "mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/apotek" database\mongodb\validation.js
-   mongosh "mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/apotek" database\mongodb\seed.js
-   ```
-   Jangan pernah meng-commit connection string asli ke Git.
-3. **GitHub**: push repo ini ke repository **public** (lihat pembagian commit di bawah).
-4. **Render**: <https://render.com> → New → Web Service → hubungkan repo GitHub.
-   Runtime **Docker** (file `Dockerfile` dan `render.yaml` sudah disediakan).
-   Tambahkan environment variable:
-   - `MONGODB_URI` = connection string Atlas
-   - `MONGODB_DATABASE` = `apotek`
-   - `APP_ENV` = `production`
-   - `SESSION_NAME` = `apotek_session`
-5. Deploy, lalu verifikasi `https://<nama-app>.onrender.com/api/health.php`
-   menampilkan `{"status":"ok",...}` dan login dengan akun demo berhasil.
-   Catatan: paket gratis Render tidur saat idle, akses pertama bisa lambat ±1 menit.
+Aplikasi dapat diakses di <https://apotek.kucingdewa.my.id>
+(cek kesehatan: <https://apotek.kucingdewa.my.id/api/health.php>).
+
+Deploy dilakukan secara **self-hosted**: server Apache menjalankan PHP,
+database MongoDB berjalan di mesin yang sama, dan **Cloudflare Tunnel**
+mengeksposnya ke internet lewat domain sendiri tanpa membuka port publik.
+Kredensial database disimpan di `.env` di server dan tidak pernah masuk repo
+(`.env.example` di repo hanya template kosong).
+
+Pembaruan kode: perubahan di-push ke branch `main` repository ini, lalu di
+server dijalankan `git pull origin main` (dilanjutkan `composer install`
+bila `composer.json` berubah), sehingga aplikasi online memakai kode terbaru
+dari GitHub. Link online hanya hidup selama mesin server dan tunnel menyala.
+
+Alternatif deploy cloud (`Dockerfile` dan `render.yaml` sudah disediakan):
+MongoDB Atlas + Render Web Service runtime Docker dengan environment
+variable `MONGODB_URI`, `MONGODB_DATABASE=apotek`, `APP_ENV=production`,
+dan `SESSION_NAME=apotek_session`. Jangan pernah meng-commit connection
+string asli ke Git.
 
 ## Struktur Folder
 
@@ -128,7 +135,7 @@ Ganti password demo lewat menu Manajemen Pengguna setelah deploy.
 sistem-informasi-obat-apotek/
 ├─ login.php, dashboard.php, katalog.php, kasir.php, riwayat.php,
 ├─ obat.php, batch.php, supplier.php, notifikasi.php, laporan.php,
-├─ pengguna.php, info-obat.php, logout.php, index.php   # halaman (tampilan)
+├─ pengguna.php, info-obat.php, logout.php, index.php, 404.php  # halaman
 ├─ api/            health.php, obat.php                  # endpoint JSON
 ├─ app/
 │  ├─ bootstrap.php
@@ -138,7 +145,7 @@ sistem-informasi-obat-apotek/
 │  └─ services/    Services.php                         # logika bisnis
 ├─ views/partials/ layout.php
 ├─ assets/         css/app.css, js/app.js
-├─ database/mongodb/ indexes.js, validation.js, seed.js, aggregations.md
+├─ database/ seed.php, mongodb/ (indexes.js, validation.js, seed.js, aggregations.md)
 ├─ Dockerfile, render.yaml, .htaccess, .env.example, composer.json
 └─ AGENTS.md       # aturan stack & desain untuk anggota kelompok / AI assistant
 ```
